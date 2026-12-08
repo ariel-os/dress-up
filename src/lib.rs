@@ -370,12 +370,12 @@ mod tests {
             .unwrap();
 
         let mut key = CoseKey::new();
-        key.kty(cose::keys::EC2);
-        key.alg(cose::algs::ES256);
-        key.crv(cose::keys::P_256);
-        key.x(x.to_vec());
-        key.y(y.to_vec());
-        key.key_ops(std::vec![cose::keys::KEY_OPS_VERIFY]);
+        key.set_kty(cose::keys::EC2);
+        key.set_alg(cose::algs::ES256);
+        key.set_crv(cose::keys::P_256);
+        key.set_x(x.to_vec());
+        key.set_y(y.to_vec());
+        key.set_key_ops(std::vec![cose::keys::KEY_OPS_VERIFY]);
         key
     }
 
