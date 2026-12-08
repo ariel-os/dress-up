@@ -126,14 +126,14 @@ h'1f2e7acca0dc2786f2fe4eb947f50873a6a3cfaa98866c5b02e621f42074daf2'
             ] >>,
             / signature: / << 18([
                 / protected / << {
-                    / alg / 1:-7 / "ES256" /
+                    / alg / 1:-35 / "ES384" /
                 } >>,
                 / unprotected / {
                 },
                 / payload / null / nil /,
-                / signature / h'27a3d7986eddcc1bee04e1436746408c308ed3
-c15ac590a1ca0cf96f85671ccac216cb9a1497fc59e21c15f33c95cf75203e25c287b3
-1a57d6cd2ef950b27a7a'
+                / signature / h'6158f6020e24d24524b6bc2f8dcf43f3c15efbe4ac31ab1d3a9366f508e5866f
+19e7682c0937187df6862083ed09faff4ee90e825309f31cfa300e60ffaef179
+1eac823dd0d428e003b21e7c2b5afba2a75a2cac68497713c47605a4aef4457d'
             ]) >>
         ] >>,
         / manifest / 3:<< {

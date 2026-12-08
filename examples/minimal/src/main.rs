@@ -124,8 +124,8 @@ fn build_key(pub_key: Vec<u8>) -> CoseKey {
 
     let mut key = CoseKey::new();
     key.kty(cose::keys::EC2);
-    key.alg(cose::algs::ES256);
-    key.crv(cose::keys::P_256);
+    key.alg(cose::algs::ES384);
+    key.crv(cose::keys::P_384);
     key.x(x.to_vec());
     key.y(y.to_vec());
     key.key_ops(vec![cose::keys::KEY_OPS_VERIFY]);
