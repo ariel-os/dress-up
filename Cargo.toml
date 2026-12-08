@@ -25,7 +25,7 @@ uuid = { version = "1.23.1", default-features = false }
 
 [dev-dependencies]
 cbor-edn = { version = "0.0.10", default-features = false }
-cose-rust = "0.1.8"
+cose-rust = "0.3.0"
 hex = "0.4.3"
 openssl = "0.10.77"
 

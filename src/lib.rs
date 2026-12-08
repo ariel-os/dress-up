@@ -126,14 +126,14 @@
 //!             ] >>,
 //!             / signature: / << 18([
 //!                 / protected / << {
-//!                     / alg / 1:-7 / "ES256" /
+//!                     / alg / 1:-35 / "ES384" /
 //!                 } >>,
 //!                 / unprotected / {
 //!                 },
 //!                 / payload / null / nil /,
-//!                 / signature / h'27a3d7986eddcc1bee04e1436746408c308ed3
-//! c15ac590a1ca0cf96f85671ccac216cb9a1497fc59e21c15f33c95cf75203e25c287b3
-//! 1a57d6cd2ef950b27a7a'
+//!                 / signature / h'6158f6020e24d24524b6bc2f8dcf43f3c15efbe4ac31ab1d3a9366f508e5866f
+//! 19e7682c0937187df6862083ed09faff4ee90e825309f31cfa300e60ffaef179
+//! 1eac823dd0d428e003b21e7c2b5afba2a75a2cac68497713c47605a4aef4457d'
 //!             ]) >>
 //!         ] >>,
 //!         / manifest / 3:<< {
@@ -370,12 +370,12 @@ mod tests {
             .unwrap();
 
         let mut key = CoseKey::new();
-        key.kty(cose::keys::EC2);
-        key.alg(cose::algs::ES256);
-        key.crv(cose::keys::P_256);
-        key.x(x.to_vec());
-        key.y(y.to_vec());
-        key.key_ops(std::vec![cose::keys::KEY_OPS_VERIFY]);
+        key.set_kty(cose::keys::EC2);
+        key.set_alg(cose::algs::ES384);
+        key.set_crv(cose::keys::P_384);
+        key.set_x(x.to_vec());
+        key.set_y(y.to_vec());
+        key.set_key_ops(std::vec![cose::keys::KEY_OPS_VERIFY]);
         key
     }
 
@@ -383,20 +383,21 @@ mod tests {
     fn test_verify() {
         const PUB_KEY: &str = "
 -----BEGIN PUBLIC KEY-----
-MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEhJaBGq4LqqvSYVcYnuzaJr6qi/Eb
-bz/m4rVlnIXbwK07HypLbAmBMcCjbazR14vTgdzfsJwFLbM5kdtzOLSolg==
+MHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEZEQZjW9DMGzEOklxUvG77dvx+LzBQSrE
+wqNsXBHJWKoaEgz2EiIe6vkuVq14ZX1XK65kcHrw02sVkqycDmNPOOysYGOluqd1
+xsJMyDJ2ywxW4UmMuaGPH8oMt88KrcJ9
 -----END PUBLIC KEY-----
 ";
 
         let manifest = hex::decode(
-            "d86ba2025873825824822f58206658ea560262696dd1f13b782239a064da\
-             7c6c5cbaf52fded428a6fc83c7e5af584ad28443a10126a0f65840408d08\
-             16f9b510749bf6a51b066951e08a4438f849eb092a1ac768eed9de696c1b\
-             1dd35d82ef149e6a73a61976ad2cfe78444b8064293350a122f332cb49f0\
-             da035871a50101020003585fa202818141000458568614a40150fa6b4a53\
-             d5ad5fdfbe9de663e4d41ffe02501492af1425695e48bf429b2d51f2ab45\
-             035824822f582000112233445566778899aabbccddeeff0123456789abcd\
-             effedcba98765432100e1987d0010f020f074382030f0943821702",
+            "d86ba2025894825824822f58206658ea560262696dd1f13b782239a064da7c6c5cba\
+             f52fded428a6fc83c7e5af586bd28444a1013822a0f65860adede203da321625d297\
+             57f737bc098a197358406932e02376084fba08a3a639225295481b824a4df5fa0e81\
+             cce6dbf4e1edc071a87d60963346dab8740ff58c0534e7cb60c8bf65bb0f1eba1076\
+             477c2f9e021e6e404618165720a1b36fdd47035871a50101020003585fa202818141\
+             000458568614a40150fa6b4a53d5ad5fdfbe9de663e4d41ffe02501492af1425695e\
+             48bf429b2d51f2ab45035824822f582000112233445566778899aabbccddeeff0123\
+             456789abcdeffedcba98765432100e1987d0010f020f074382030f0943821702",
         )
         .unwrap();
 

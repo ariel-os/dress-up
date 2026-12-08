@@ -26,7 +26,7 @@ The public key must be a PEM-encoded plain ecdsa public key.
 A keypair can be generated with openssl:
 
 ```console
-openssl ecparam -name secp256k1 -genkey -noout -out private.pem
+openssl ecparam -name secp384r1 -genkey -noout -out private.pem
 openssl ec -in private.pem -pubout -out public.pem
 ```
 

@@ -1,0 +1,30 @@
+[package]
+name = "minimal-no-std-dress-up"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+dress-up = { path = "../..", default-features = false, features = [
+  "async",
+  "sha384",
+] }
+cortex-m = "0.7.7"
+cortex-m-rt = "0.7.5"
+cortex-m-semihosting = "0.5.0"
+panic-semihosting = { version = "0.6.0", features = ["exit"] }
+generic-array = { version = "1.3.5", features = ["const-default"] }
+heapless = { version = "0.9.2", default-features = false }
+minicbor = { version = "2.2.1", default-features = false }
+p384 = { version = "0.14.0", default-features = false, features = [
+  "ecdsa",
+  "pkcs8",
+] }
+pem-rfc7468 = { version = "1.0.0", default-features = false }
+uuid = { version = "1.21.0", default-features = false }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+debug = true
