@@ -9,5 +9,5 @@ dress-up = { path = "../.." }
 clap = { version = "4.5.51", features = ["derive"] }
 uuid = "1.21.0"
 generic-array = { version = "1.3.5", features = ["const-default"] }
-cose-rust = "0.1.8"
+cose-rust = "0.3.0"
 openssl = "0.10.75"
