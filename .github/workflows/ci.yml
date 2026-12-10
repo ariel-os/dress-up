@@ -32,3 +32,17 @@ jobs:
 
       - name: Run tests
         run: cargo test --all-targets --all-features
+
+  cargo_deny:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install cargo-deny
+        uses: taiki-e/install-action@c44f6b046f1c29ae5918b1e0bfdbb2f1813836fd # v2
+        with:
+          tool: cargo-deny
+          fallback: none
+
+      - name: Run cargo-deny
+        run: cargo deny --all-features check
