@@ -15,6 +15,7 @@ use crate::{AsyncOperatingHooks, AuthState, Authenticated, OperatingHooks};
 
 /// Inner SUIT manifest.
 #[derive(Debug, Clone)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub struct Manifest<'a, S: AuthState> {
     decoder: Decoder<'a>,
     phantom: PhantomData<S>,

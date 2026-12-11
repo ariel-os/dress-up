@@ -11,6 +11,7 @@ use digest::{FixedOutput, OutputSizeUser, Update};
 /// Contains digest algorithm numbers from the COSE algorithm registry.
 /// See <https://www.iana.org/assignments/cose/cose.xhtml#algorithms>
 #[derive(Copy, Clone, Debug, PartialEq, num_enum::IntoPrimitive, num_enum::TryFromPrimitive)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[num_enum(error_type(name = Error, constructor = Error::digest_algo_error))]
 #[non_exhaustive]
 #[repr(i64)]

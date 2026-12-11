@@ -10,6 +10,7 @@ use crate::{
 ///
 /// TODO! ensure error locations match the location within the manifest.
 #[derive(Debug, Clone, Copy, PartialEq)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Error {
     /// Authentication of the manifest failed
     ///
