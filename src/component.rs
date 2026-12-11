@@ -46,6 +46,7 @@ impl ComponentIndex<'_> {
 
 /// Represents a single component in a manifest
 #[derive(Copy, Clone, PartialEq, Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub struct Component<'a> {
     cbor: &'a [u8],
 }

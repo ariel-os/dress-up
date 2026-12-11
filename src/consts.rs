@@ -107,6 +107,7 @@ pub enum SuitCommon {
 ///
 /// See <https://datatracker.ietf.org/doc/html/draft-ietf-suit-manifest-34#name-suit-parameters>
 #[derive(Copy, Clone, Debug, num_enum::IntoPrimitive, PartialEq)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[non_exhaustive]
 #[repr(i32)]
 pub enum SuitParameter {
@@ -188,6 +189,7 @@ impl core::fmt::Display for SuitParameter {
 ///
 /// See <https://datatracker.ietf.org/doc/html/draft-ietf-suit-manifest-34#name-suit-commands>
 #[derive(Copy, Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[non_exhaustive]
 #[repr(i32)]
 pub enum SuitCommand {

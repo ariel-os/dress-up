@@ -22,6 +22,7 @@ num_enum = { version = "0.7.6", default-features = false }
 sha2 = { version = "0.10.9", default-features = false }
 sha3 = { version = "0.10.8", default-features = false, optional = true }
 uuid = { version = "1.23.1", default-features = false }
+defmt = { version = "1.0.0", optional = true }
 
 [dev-dependencies]
 cbor-edn = { version = "0.0.10", default-features = false }
@@ -37,3 +38,5 @@ sha384 = []
 sha512 = []
 shake128 = ["dep:sha3"]
 shake256 = ["dep:sha3"]
+
+defmt = ["dep:defmt"]
